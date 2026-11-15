@@ -1,6 +1,6 @@
 Welcome to the Genome-Annotation-Rhizopus-stolonifer wiki!
 
-# *De Novo* Genome Assembly & Structural Annotation: *Rhizopus stolonifer* (Isolate PRFJ02)
+# *De Novo* Genome Assembly, Hi-C Scaffolding & Annotation: *Rhizopus stolonifer* (Isolate PRFJ02)
 
 ## 1. Project Overview & Data Accessions
 
