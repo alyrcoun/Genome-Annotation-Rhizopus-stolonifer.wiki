@@ -23,7 +23,8 @@ echo "=== 2B. COMPLEASM: PROTEIN (ANNOTATION) ==="
 cat ${BASE}/analysis/05_annotation_qc/compleasm_protein/summary.txt
 
 # 3. AGAT Structural Gene Annotation Summary (05_annotation_qc)
-# Prints total gene count, mRNA count, mean gene length (bp), and mean exons per transcript
+# Prints total gene count, mRNA count, mean gene length (bp), and mean exons per transcript and tee saves a copy to rstol
 echo "=== 3. AGAT STRUCTURAL ANNOTATION STATS ==="
 head -n 45 ${BASE}/analysis/05_annotation_qc/rstol_PRFJ02.hic.p_ctg.agat_stats.txt
+} | tee ${BASE}/final_metrics_summary.txt
 ```
