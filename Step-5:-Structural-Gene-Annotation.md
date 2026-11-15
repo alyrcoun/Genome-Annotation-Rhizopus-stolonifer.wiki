@@ -1,8 +1,24 @@
-Open `04_helixer` directory
-```
+* **Working Directory:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/04_helixer`
+* **Container & Lineage:** `helixer-docker_helixer_v0.3.2_cuda_11.8.0-cudnn8.sif` (`--lineage fungi`)
+
+### Pre-Fetch Fungal Model Weights (Login Node)
+I downloaded the pretrained `fungi` neural network weights on ISAAC `login2` into `/nfs/home/alyrcoun/.local/share/Helixer/models/fungi` prior to job submission:
+
+```bash
+source $(conda info --base)/etc/profile.d/conda.sh
+conda activate annotation
+
 cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/04_helixer
+
+apptainer exec \
+  -B $PWD \
+  helixer-docker_helixer_v0.3.2_cuda_11.8.0-cudnn8.sif \
+  fetch_helixer_models.py --lineage fungi
 ```
-Open `nano` and write script:
+
+### Slurm Script: Avoided `campus-gpu` queue wait times because only ~55Mb fungal assembly. 
+  
+Open `nano` in `04_helixer` directory and write script:
 ```
 nano 04_helixer.qsh
 #!/bin/bash
@@ -22,8 +38,9 @@ nano 04_helixer.qsh
 
 # Match OpenMP thread count to the 10 Slurm CPUs requested.
 export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
+export CUDA_VISIBLE_DEVICES=""
 
-# Initialize Conda inside the batch shell and activate your 'annotation' environment.
+# Initialize Conda inside the batch shell and activate 'annotation' environment.
 source $(conda info --base)/etc/profile.d/conda.sh
 conda activate annotation
 
@@ -34,11 +51,9 @@ cd ${BASE}/analysis/04_helixer
 echo "Job started on $(hostname) at $(date)"
 
 # Copy the assembly FASTA as a real file (not a symlink) so Apptainer can read it
-# inside the container without bind-mount path errors.
 cp ${BASE}/analysis/02_hifiasm/rstol_PRFJ02.hic.p_ctg.fasta .
 
-# Run Helixer inside your Apptainer container (-B $PWD mounts current folder) using
-# pretrained fungal weights (--lineage fungi) to predict gene structures (.gff3).
+# Run Helixer inside Apptainer container (-B $PWD mounts current folder) using pretrained fungal weights (--lineage fungi) to predict gene structures (.gff3).
 apptainer exec \
     -B $PWD \
     helixer-docker_helixer_v0.3.2_cuda_11.8.0-cudnn8.sif \
