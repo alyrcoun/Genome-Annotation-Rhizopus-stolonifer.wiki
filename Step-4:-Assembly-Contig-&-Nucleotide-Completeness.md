@@ -46,7 +46,7 @@ compleasm genome \
   -l mucorales_odb10 \
   -t 10
 ```
-### SUBMIT STEP 4 HERE (CAN RUN AT THE SAME TIME AS STEP 5)
+SUBMIT STEP 4 HERE (CAN RUN AT THE SAME TIME AS STEP 5)
 
 Run these commands after saving 04_asm_qc.qsh:
 ```
