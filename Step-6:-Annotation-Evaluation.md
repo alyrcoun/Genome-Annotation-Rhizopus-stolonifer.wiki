@@ -69,7 +69,7 @@ agat_sp_statistics.pl \
 
 echo "Job finished at $(date)"
 ```
-SUBMIT & WAIT HERE BEFORE MOVING TO STEP 7
+
 Run these commands in your terminal after saving 5_annotation_qc.qsh
 ```
 cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/05_annotation_qc
