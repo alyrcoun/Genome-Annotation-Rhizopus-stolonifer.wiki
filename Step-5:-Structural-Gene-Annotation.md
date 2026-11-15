@@ -6,18 +6,14 @@ Open `nano` and write script:
 ```
 nano 04_helixer.qsh
 #!/bin/bash
-# Slurm job settings: request 1 NVIDIA V100S GPU on 'campus-gpu' for fast neural-net inference.
-# (Tip: if campus-gpu has a long queue, switch --partition=short, --qos=short, and delete
-# the --gpus-per-node=v100s:1 line—a ~55 Mb genome runs on 10 CPUs in ~15-20 min.)
 #SBATCH --job-name=helixer_rstol
 #SBATCH --account=ISAAC-UTK0505
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=10
+#SBATCH --cpus-per-task=16
 #SBATCH --mem=50G
-#SBATCH --gpus-per-node=v100s:1
-#SBATCH --partition=campus-gpu
-#SBATCH --qos=campus-gpu
+#SBATCH --partition=short
+#SBATCH --qos=short
 #SBATCH --time=03:00:00
 #SBATCH --mail-type=BEGIN,END,FAIL
 #SBATCH --mail-user=alyrcoun@utk.edu
