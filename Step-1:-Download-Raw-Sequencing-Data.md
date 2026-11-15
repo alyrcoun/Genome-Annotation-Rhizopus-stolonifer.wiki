@@ -59,6 +59,8 @@ cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/raw_data
 sbatch 01_download.qsh
 squeue -u alyrcoun
 
-# Wait until the job finishes (END email arrives) and verify SRR35738426.fastq.gz,
-# SRR35738425_1.fastq.gz, and SRR35738425_2.fastq.gz are inside raw_data/.
-```
+# Wait until the job finishes (END email arrives)
+
+# Verify SRR35738426.fastq.gz, SRR35738425_1.fastq.gz, and SRR35738425_2.fastq.gz are inside raw_data/
+
+ ls -lh /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/raw_data/*.fastq.gz
