@@ -1,7 +1,6 @@
 * **Working Directory:** `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/04_helixer`
 * **Container & Lineage:** `helixer-docker_helixer_v0.3.2_cuda_11.8.0-cudnn8.sif` (`--lineage fungi`)
 
-### Pre-Fetch Fungal Model Weights (Login Node)
 I downloaded the pretrained `fungi` neural network weights on ISAAC `login2` into `/nfs/home/alyrcoun/.local/share/Helixer/models/fungi` prior to job submission:
 
 ```bash
@@ -16,8 +15,8 @@ apptainer exec \
   fetch_helixer_models.py --lineage fungi
 ```
 
-### Slurm Script: Avoided `campus-gpu` queue wait times because only ~55Mb fungal assembly. 
-  
+Slurm Script: Avoided `campus-gpu` queue wait times because only ~55Mb fungal assembly. 
+
 Open `nano` in `04_helixer` directory and write script:
 ```
 nano 04_helixer.qsh
@@ -65,6 +64,7 @@ apptainer exec \
 
 echo "Job finished at $(date)"
 ```
+
 SUBMIT & WAIT HERE BEFORE MOVING TO STEP 6
 Run these commands in your terminal after saving `05_helixer.qsh`
 ```
