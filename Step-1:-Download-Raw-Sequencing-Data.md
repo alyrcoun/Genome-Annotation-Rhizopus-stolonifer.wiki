@@ -1,5 +1,4 @@
-## Download Raw Sequencing Data
-### Background
+Background:
 Public sequencing datasets on NCBI's Sequence Read Archive (SRA) are stored in a compressed .sra archive format. This step downloads the Rhizopus stolonifer strain PRFJ02 (PRJNA1337812) PacBio HiFi long reads (SRR35738426) and Illumina Hi-C paired-end reads (SRR35738425), unpacks them into standard FASTQ text files (which hold both the nucleotide sequence and per-base Phred quality scores), and compresses them with parallel gzip so they consume ~75% less disk space on /lustre.
 ```
 Write the following slurm script in raw_data directory and name it 01_download.qsh in nano
