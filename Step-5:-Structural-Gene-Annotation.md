@@ -4,7 +4,7 @@ cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/04_helixer
 ```
 Open `nano` and write script:
 ```
-nano 05_helixer.qsh
+nano 04_helixer.qsh
 #!/bin/bash
 # Slurm job settings: request 1 NVIDIA V100S GPU on 'campus-gpu' for fast neural-net inference,
 # with email notifications sent on BEGIN, END, and FAIL.
@@ -51,7 +51,7 @@ Run these commands in your terminal after saving `05_helixer.qsh`
 cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/04_helixer
 
 # Run script
-sbatch 05_helixer.qsh
+sbatch 04_helixer.qsh
 # Check queue
 squeue -u alyrcoun
 ```
