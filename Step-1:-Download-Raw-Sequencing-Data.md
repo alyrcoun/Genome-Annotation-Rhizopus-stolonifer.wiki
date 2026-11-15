@@ -30,6 +30,7 @@ nano 01_download.qsh
 eval "$(conda shell.bash hook)"
 conda activate assembly
 ```
+
 Move into raw_data/ so downloaded files land in the right directory.
 ```
 cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/raw_data
