@@ -21,7 +21,7 @@ nano 01_download.qsh
 #SBATCH --qos=short
 #SBATCH --time=02:00:00
 #SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=alyrcoun@vols.utk.edu
+#SBATCH --mail-user=alyrcoun@utk.edu
 #SBATCH -o /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/outfiles/%x_%j.out
 #SBATCH -e /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/outfiles/%x_%j.err
 
