@@ -63,3 +63,6 @@ squeue -u alyrcoun
 ```
 
 Verify that SRR35738426.trimmed.fastq.gz finished generating and is non-empty inside `analysis/01_fastplong/` before moving to Step 3.
+```
+ls -lh /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/01_fastplong/SRR35738426.trimmed.fastq.gz
+```
