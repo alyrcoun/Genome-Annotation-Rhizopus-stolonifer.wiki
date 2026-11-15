@@ -36,7 +36,7 @@ Move into raw_data/ so downloaded files land in the right directory.
 cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/raw_data
 ```
 Download PacBio HiFi long reads (SRR35738426) from NCBI SRA using 8 CPU threads.
-````
+```
 fasterq-dump --split-files --threads 8 SRR35738426
 ```
 Download Illumina Hi-C paired-end reads (SRR35738425); --split-files separates forward and reverse mates into _1.fastq and _2.fastq.
