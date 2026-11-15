@@ -2,7 +2,10 @@ When `05_annotation_qc.qsh is complete, the entire assembly and annotation pipel
 
 Run these commands directly on the login node `login2` to pull the assembly contig stats, nucleotide vs. protein completeness scores, and structural gene metrics from directories.
 ```
-# Set shortcut path to your project directory.
+# Open project directory
+cd BASE="/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol"
+
+# Or set shortcut path to it
 BASE="/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol"
 
 # 1. BBMap Assembly Contiguity Metrics (03_assembly_qc)
