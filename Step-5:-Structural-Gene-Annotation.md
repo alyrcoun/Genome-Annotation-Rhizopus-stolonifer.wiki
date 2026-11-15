@@ -6,9 +6,9 @@ Open `nano` and write script:
 ```
 nano 04_helixer.qsh
 #!/bin/bash
-# Slurm job settings: request 1 NVIDIA V100S GPU on 'campus-gpu' for fast neural-net inference,
-# with email notifications sent on BEGIN, END, and FAIL.
-# (Tip: if campus-gpu queue is long, switch --partition=short, --qos=short, and delete --gpus-per-node)
+# Slurm job settings: request 1 NVIDIA V100S GPU on 'campus-gpu' for fast neural-net inference.
+# (Tip: if campus-gpu has a long queue, switch --partition=short, --qos=short, and delete
+# the --gpus-per-node=v100s:1 line—a ~55 Mb genome runs on 10 CPUs in ~15-20 min.)
 #SBATCH --job-name=helixer_rstol
 #SBATCH --account=ISAAC-UTK0505
 #SBATCH --nodes=1
@@ -24,26 +24,35 @@ nano 04_helixer.qsh
 #SBATCH -o /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/outfiles/%x_%j.out
 #SBATCH -e /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/outfiles/%x_%j.err
 
-# Activate 'annotation' environment and move into 04_helixer/.
-eval "$(conda shell.bash hook)"
+# Match OpenMP thread count to the 10 Slurm CPUs requested.
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
+
+# Initialize Conda inside the batch shell and activate your 'annotation' environment.
+source $(conda info --base)/etc/profile.d/conda.sh
 conda activate annotation
+
+# Set shortcut path to project root and move into analysis/04_helixer/.
 BASE="/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol"
 cd ${BASE}/analysis/04_helixer
 
+echo "Job started on $(hostname) at $(date)"
+
 # Copy the assembly FASTA as a real file (not a symlink) so Apptainer can read it
-# inside the container without bind-path permission errors.
+# inside the container without bind-mount path errors.
 cp ${BASE}/analysis/02_hifiasm/rstol_PRFJ02.hic.p_ctg.fasta .
 
-# Run Helixer inside the Apptainer container (-B $PWD mounts current folder into container)
-# using pretrained fungal weights (--lineage fungi) to predict gene/exon/CDS coordinates (.gff3).
+# Run Helixer inside your Apptainer container (-B $PWD mounts current folder) using
+# pretrained fungal weights (--lineage fungi) to predict gene structures (.gff3).
 apptainer exec \
     -B $PWD \
-    helixer_v0.3.2_cuda_11.8.0-cudnn8.sif \
+    helixer-docker_helixer_v0.3.2_cuda_11.8.0-cudnn8.sif \
     Helixer.py \
         --lineage fungi \
         --fasta-path $PWD/rstol_PRFJ02.hic.p_ctg.fasta \
         --species Rhizopus_stolonifer \
         --gff-output-path $PWD/rstol_PRFJ02.hic.p_ctg.gff3
+
+echo "Job finished at $(date)"
 ```
 SUBMIT & WAIT HERE BEFORE MOVING TO STEP 6
 Run these commands in your terminal after saving `05_helixer.qsh`
