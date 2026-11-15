@@ -4,10 +4,11 @@ cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/05_annotat
 ```
 Open `nano` and write script:
 ```
-nano 06_annot_qc.qsh
+nano 05_annotation_qc.qsh
 #!/bin/bash
 # Slurm job settings: request 10 CPUs and 20 GB RAM on the 'short' partition,
-# with email notifications sent on BEGIN, END, and FAIL.
+# billing hours to ISAAC-UTK0505, emailing alyrcoun@utk.edu on BEGIN/END/FAIL,
+# and writing logs (%x = job name, %j = job ID) to outfiles/.
 #SBATCH --job-name=annot_qc_rstol
 #SBATCH --account=ISAAC-UTK0505
 #SBATCH --nodes=1
@@ -22,25 +23,36 @@ nano 06_annot_qc.qsh
 #SBATCH -o /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/outfiles/%x_%j.out
 #SBATCH -e /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/outfiles/%x_%j.err
 
-# Activate 'annotation' environment and move into 05_annotation_qc/.
-eval "$(conda shell.bash hook)"
+# Match OpenMP thread count to the 10 Slurm CPUs requested.
+export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
+
+# Initialize Conda inside the batch shell and activate your 'annotation' environment.
+source $(conda info --base)/etc/profile.d/conda.sh
 conda activate annotation
+
+# Set shortcut path to project root and move into analysis/05_annotation_qc/.
 BASE="/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol"
 cd ${BASE}/analysis/05_annotation_qc
 
-# Symlink the assembly FASTA and Helixer GFF3 annotation into the QC folder.
+echo "Job started on $(hostname) at $(date)"
+
+# Create symlinks (shortcuts) to your assembly FASTA and Helixer GFF3 annotation in
+# analysis/04_helixer/ so you don't duplicate disk space on /lustre.
 ln -sf ${BASE}/analysis/04_helixer/rstol_PRFJ02.hic.p_ctg.fasta .
 ln -sf ${BASE}/analysis/04_helixer/rstol_PRFJ02.hic.p_ctg.gff3 .
 
-# Extract coding sequences (CDS) from the genome FASTA (-g) using the GFF3 coordinates
-# and translate them into amino acid sequences (-y) so we can evaluate predicted proteins.
+# Use gffread to extract the coding sequences (CDS) from the genome FASTA (-g) using
+# the GFF3 exon coordinates and translate them into amino acid sequences (-y) so we
+# can evaluate predicted proteins in the next step.
 gffread \
     rstol_PRFJ02.hic.p_ctg.gff3 \
     -g rstol_PRFJ02.hic.p_ctg.fasta \
     -y rstol_PRFJ02.hic.p_ctg.PROTEINS.fasta
 
-# Switch to 'compleasm' and evaluate proteome completeness against the exact same
-# mucorales_odb10 lineage used in Step 4 to compare assembly vs. annotation completeness.
+# Switch to 'compleasm' and run in protein mode (-a) against the exact same
+# mucorales_odb10 lineage used in 03_assembly_qc. Comparing nucleotide vs. protein
+# compleasm scores shows how many conserved genes in your assembly were successfully
+# predicted by Helixer.
 conda activate compleasm
 compleasm protein \
     -a rstol_PRFJ02.hic.p_ctg.PROTEINS.fasta \
@@ -48,22 +60,23 @@ compleasm protein \
     -l mucorales_odb10 \
     -t 10
 
-# Switch to 'agat' and parse the GFF3 feature hierarchy (gene -> mRNA -> exon)
-# to compute total gene count, mean gene length, and mean exons per gene.
+# Switch to 'agat' and parse the GFF3 parent-child hierarchy (gene -> mRNA -> exon)
+# to calculate total gene count, mean gene length (bp), and mean exons per gene.
 conda activate agat
 agat_sp_statistics.pl \
     --gff rstol_PRFJ02.hic.p_ctg.gff3 \
     -o rstol_PRFJ02.hic.p_ctg.agat_stats.txt
+
+echo "Job finished at $(date)"
 ```
 SUBMIT & WAIT HERE BEFORE MOVING TO STEP 7
 Run these commands in your terminal after saving 06_annot_qc.qsh:
 ```
 cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/05_annotation_qc
 
-# Run script
-sbatch 06_annot_qc.qsh
+# Submit to Slurm
+sbatch 05_annotation_qc.qsh
 # Check queue
 squeue -u alyrcoun
 ```
-Wait until both Step 4 and Step 6 finish (END emails arrive) before running Step 7.
 
