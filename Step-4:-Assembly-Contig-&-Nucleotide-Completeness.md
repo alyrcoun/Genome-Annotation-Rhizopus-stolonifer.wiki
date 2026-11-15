@@ -6,7 +6,7 @@ cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/03_assembl
 ```
 Then write `nano` script:
 ```
-nano 04_asm_qc.qsh
+nano 03_assembly_qc.qsh
 #!/bin/bash
 # Slurm job settings: request 10 CPUs and 30 GB RAM on the 'short' partition,
 # billing hours to ISAAC-UTK0505, emailing alyrcoun@utk.edu on BEGIN/END/FAIL,
@@ -63,7 +63,7 @@ Run these commands after saving 04_asm_qc.qsh:
 # Open 03_assembly_qc directory
 cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/03_assembly_qc
 # Submit 
-sbatch 04_asm_qc.qsh
+sbatch 03_assembly_qc.qsh
 # Check queue   
 squeue -u alyrcoun
 ```
