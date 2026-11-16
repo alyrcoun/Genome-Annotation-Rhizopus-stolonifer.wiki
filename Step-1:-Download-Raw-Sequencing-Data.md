@@ -32,34 +32,29 @@ nano 01_download.qsh
 #SBATCH -e /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/outfiles/%x_%j.err
 
 # Initialize Conda inside the batch script and activate the 'assembly' environment.
-
 eval "$(conda shell.bash hook)"
 conda activate assembly
-```
 
-Move into `raw_data/` so downloaded files land in the right directory
-```
+# Make sure downloaded files land in the right directory
 cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/raw_data
-```
-Download PacBio HiFi long reads (SRR35738426) from NCBI SRA using 8 CPU threads
-```
-fasterq-dump --split-files --threads 8 SRR35738426
-```
-Download Illumina Hi-C paired-end reads (SRR35738425); `--split-files` separates forward and reverse mates into `_1.fastq` and `_2.fastq`
-```
-fasterq-dump --split-files --threads 8 SRR35738425
-``` 
-Compress all extracted .fastq text files into .fastq.gz across 8 CPU cores (-p 8) to save storage
-```
-pigz -p 8 SRR35738426*.fastq SRR35738425*.fastq
-```
 
-Submit: `sbatch 01_download.qsh` before moving to Step 2
+# Download PacBio HiFi long reads (SRR35738426) from NCBI SRA using 8 CPU threads
+fasterq-dump --split-files --threads 8 SRR35738426
+
+# Download Illumina Hi-C paired-end reads (SRR35738425); `--split-files` separates forward and reverse mates into `_1.fastq` and `_2.fastq`
+fasterq-dump --split-files --threads 8 SRR35738425
+
+# Compress all extracted .fastq text files into .fastq.gz across 8 CPU cores (-p 8) to save storage
+pigz -p 8 SRR35738426*.fastq SRR35738425*.fastq
+EOF
+```
 
 Run these commands in terminal after saving 01_download.qsh:
 ```
 cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/raw_data
+# Submit Slurm script 
 sbatch 01_download.qsh
+# Check queue
 squeue -u alyrcoun
 ```
 Wait until the job finishes (END email arrives)
