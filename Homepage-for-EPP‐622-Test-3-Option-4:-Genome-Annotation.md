@@ -1,6 +1,7 @@
 Welcome to the Genome-Annotation-Rhizopus-stolonifer wiki!
 
 ### Instructions:
+Find a published genome for -Rhizopus-stolonifer. It must have both long read and Hi-C data. Assemble, evaluate the assemblies, and annotate.
 Start a wiki and document
 Citation for the genome publication
 Accessions for the data you downloaded (SRA/ENA run IDs, BioProject)
