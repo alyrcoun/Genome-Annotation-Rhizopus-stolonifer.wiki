@@ -13,8 +13,20 @@ Published Dataset/Version Citation: Sun, J., Chen, G., Gardiner, D., Morrison, S
 * **`SRR35738425`:** PacBio HiFi long-read sequencing library.
 * **`SRR35738426`:** Illumina NovaSeq paired-end Hi-C sequencing library.
 
+### Reported genome size, ploidy, and assembly statistics from the publication.
+We write down what the authors found so we have a benchmark to compare our results when running our own analysis.
 
-* **Completed Workflow Overview:** Every step of this pipeline has been executed on ISAAC inside `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/`:
+* **Ploidy & Karyotype:** Haploid vegetative mycelium; **11 chromosomes**
+* **Estimated Genome Size (GenomeScope):** ~49.0 Mb (with high repeat content ~28.4 Mb / 39.64% masked; heterozygosity 0.18%)
+* **Assembled Genome Size:** 48,208,123 bp (Primary contigs) / 48,208,381 bp (Hi-C scaffolded) (~48.2 Mb)
+* **Contiguity (N50):** ~4.23 Mb for primary contigs / ~4.37 Mb for Hi-C scaffolds
+* **GC Content:** ~35.2% to 35.99%
+* **BUSCO Completeness (`mucorales_odb10`):** 95.2% complete out of 2,449 conserved genes
+* **Published Annotation Baseline:** 11,885 protein-coding genes, with an average gene length of 1,530 bp
+
+
+### Completed Workflow Overview
+Every step of this pipeline has been executed on ISAAC inside `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/`:
   1. Trimmed PacBio HiFi long reads (`SRR35738426`) with `fastplong` in `analysis/01_fastplong`.
   2. Assembled the genome *de novo* with Hi-C integration using `hifiasm` (`rstol_PRFJ02.hic.p_ctg.fasta`) in `analysis/02_hifiasm`.
   3. Evaluated contiguity (`rstol_PRFJ02.hic.p_ctg.stats.txt`) and nucleotide completeness (`compleasm_nucleotide/`) in `analysis/03_assembly_qc`.
