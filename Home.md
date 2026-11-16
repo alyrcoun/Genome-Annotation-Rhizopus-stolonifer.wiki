@@ -1,9 +1,9 @@
-Welcome to the Genome-Annotation-Rhizopus-stolonifer wiki!
-
 # *Rhizopus stolonifer* Genome Assembly & Annotation Guide
 
-## Find a published genome for -Rhizopus-stolonifer. It must have both long read and Hi-C data. Assemble, evaluate the assemblies, and annotate.
- Genome Publication:
+## Find a published genome for *Rhizopus-stolonifer* 
+### It must have both long read and Hi-C data. 
+### Assemble, evaluate the assemblies, and annotate.
+### Genome Publication:
 Preprint Citation: Sun, J., Chen, G., Gardiner, D. M., Zhang, X., Aitken, E. A. B., Yang, L., & Chen, A. (2025). A Chromosome-Level Genome Assembly of Rhizopus stolonifer from Passion Fruit. Preprints.org. doi: 10.20944/preprints202510.0516.v1
 
 * **Target Organism & Isolate:** *Rhizopus stolonifer* isolate PRFJ02 (isolated from passion fruit).
