@@ -25,17 +25,17 @@ nano 03_hifiasm.qsh
 # Match OpenMP thread count to the 16 Slurm CPUs requested.
 export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
 
-# Initialize Conda inside the batch shell and activate your 'assembly' environment.
+# Initialize Conda inside the batch shell and activate 'assembly' environment.
 source $(conda info --base)/etc/profile.d/conda.sh
 conda activate assembly
 
-# Set shortcut path to project root and move into analysis/02_hifiasm/.
+# Set shortcut path to rstols and move into analysis/02_hifiasm/.
 BASE="/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol"
 cd ${BASE}/analysis/02_hifiasm
 
 echo "Job started on $(hostname) at $(date)"
 
-# Assemble the genome de novo by overlapping your trimmed PacBio HiFi reads from
+# Assemble the genome de novo by overlapping trimmed PacBio HiFi reads from
 # analysis/01_fastplong/ and integrating paired-end Illumina Hi-C reads (--h1/--h2) from raw_data/ 
 #   -o rstol_PRFJ02 : Prefix for all output graph files (rstol_PRFJ02.hic.p_ctg.gfa).
 #   -t 16           : Runs assembly across 16 CPU threads.
