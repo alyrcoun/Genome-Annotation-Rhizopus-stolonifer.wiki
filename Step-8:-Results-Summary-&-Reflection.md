@@ -24,34 +24,25 @@ Mean Exons per Gene: 3.6
 
 ### How could you use the assembly and the annotation together in your own research? Be specific about the question you would ask and which output you would actually need.
 
-## 2. Published Literature Benchmarks
 
-Baseline metrics reported by Sun et al. (2026) for isolate PRFJ02:
 
-* **Ploidy & Zygosity:** Haploid 
-* **Estimated Genome Size ($k$-mer):** `49.0 Mb`
-* **Repetitive Content:** `39.64%` 
-* **Chromosome Structure:** `11` chromosomes (`20` of `22` telomeric `5'-ACAACC-3'` repeats detected across 10 chromosomes)
-* **Published Gene Models:** `11,885` total genes (`11,737` protein-coding genes, `87` rRNAs, `398` tRNAs; mean gene length: `1,530 bp`)
 
----
 
-## 3. Comparison of my `hifiasm` (HiFi + Hi-C) primary contig assembly against the published primary (`hifiasm`) and Hi-C scaffolded assemblies from Sun et al. (2026)
+## Comparison of my `hifiasm` (HiFi + Hi-C) primary contig assembly against the published primary (`hifiasm`) and Hi-C scaffolded assemblies from Sun et al. (2026)
 
-| Metric | Published Primary (`hifiasm`) | Published Hi-C Scaffolded | **Our `hifiasm` Assembly** |
-| :--- | :---: | :---: | :---: |
-| **Assembly Size (bp)** | `48,208,123` | `48,208,381` | `54,987,648` |
-| **Contig / Scaffold Count** | `21` | `18` (`11` chr + `7` unplaced) | `153` |
-| **Max Contig / Scaffold (bp)** | `6,159,681` | `6,651,178` | `6,151,000` |
-| **N50 Length (bp)** | `4,233,866` | `4,366,636` | `3,901,000` |
-| **L50 / L90** | `5` / `10` | `5` / `10` | `6` / `28` |
-| **GC Content (%)** | `35.9%` | `35.9%` | `37.46%` |
+| Metric | Published Hi-C Scaffolded | **My `hifiasm` Assembly** |
+| :--- | :---: | :---: |
+| **Assembly Size (bp)** | 48,208,381 | 54,987,648 |
+| **Contig / Scaffold Count** | 18 (11 chr + 7 unplaced) | 153 |
+| **Max Contig / Scaffold (bp)** | 6,651,178 | 6,151,000 |
+| **N50 Length (bp)**| 4,366,636 | 3,901,000 |
+| **L50 / L90** | 5 / 10 | 6 / 28 |
+| **GC Content (%)** | 35.9% | 37.46% |
 
----
 
-## 4. Completeness Evaluation: Nucleotide vs. Protein (`compleasm`)
+## Nucleotide vs. Protein Completeness Comparison(`compleasm`)
 
-| Completeness Category | Published Assembly (BUSCO) | **Assembly — Nucleotide Mode (`compleasm genome`)** | **Annotation — Protein Mode (`compleasm protein`)** |
+| Category | Published Assembly (BUSCO) | **Assembly — Nucleotide Mode (`compleasm genome`)** | **Annotation — Protein Mode (`compleasm protein`)** |
 | :--- | :---: | :---: | :---: |
 | **Complete (C)** | `98.9%` (`1,596`) | `98.77%` (`2,883`) | `91.33%` (`2,666`) |
 | **Complete & Single-Copy (S)** | `92.8%` (`1,497`) | `94.18%` (`2,749`) | `78.79%` (`2,300`) |
@@ -59,12 +50,11 @@ Baseline metrics reported by Sun et al. (2026) for isolate PRFJ02:
 | **Fragmented (F)** | `0.6%` (`10`) | `0.38%` (`11`) | `4.04%` (`118`) |
 | **Missing (M)** | `0.5%` (`8`) | `0.86%` (`25`) | `4.62%` (`135`) |
 
----
 
-## 5. Structural Gene Annotation Summary (`Helixer`)
+## Structural Gene Annotation Summary (`Helixer`)
 
-| Annotation Metric | Published Annotation (Sun et al., 2026) | **Our `Helixer` Annotation** |
+| Metric | Published Annotation | **My `Helixer` Annotation** |
 | :--- | :---: | :---: |
-| **Total Protein-Coding Genes** | `11,737` | `23,936` |
-| **Mean Gene Length (bp)** | `1,530 bp` | `1,764 bp` |
-| **Mean Exons per Gene** | Not reported | `3.6` |
+| **Total Protein-Coding Genes** | 11,737 | 23,936 |
+| **Mean Gene Length (bp)** | 1,530 bp | 1,764 bp |
+| **Mean Exons per Gene** | Not reported | 3.6 |
