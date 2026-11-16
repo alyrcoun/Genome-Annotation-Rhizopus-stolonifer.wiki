@@ -65,10 +65,8 @@ Wait until the job finishes (END email arrives)
 Verify SRR35738426.fastq.gz, SRR35738425_1.fastq.gz, and SRR35738425_2.fastq.gz are inside `raw_data/`
 ```
 ls -lh /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/raw_data/*.fastq.gz
-```
-```
-Verification Results
-(annotation) [alyrcoun@login2 raw_data]$ ls -lh
+
+# Verification Results
 total 37G
 -rw-r--r-- 1 alyrcoun isaac2846  901 Nov 15 14:19 01_download.qsh
 -rw-r--r-- 1 alyrcoun isaac2846 9.5G Nov 15 14:33 SRR35738425_1.fastq
