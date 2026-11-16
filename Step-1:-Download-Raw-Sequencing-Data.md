@@ -1,12 +1,18 @@
 Background:
-Public sequencing datasets on NCBI's Sequence Read Archive (SRA) are stored in a compressed .sra archive format. This step downloads the Rhizopus stolonifer strain PRFJ02 (PRJNA1337812) PacBio HiFi long reads (SRR35738426) and Illumina Hi-C paired-end reads (SRR35738425), unpacks them into standard FASTQ text files (which hold both the nucleotide sequence and per-base Phred quality scores), and compresses them with parallel gzip so they consume ~75% less disk space on /lustre.
+Before writing code, pull the raw sequencing files for target organism, *Rhizopus stolonifer* (isolate PRFJ02, isolated from passion fruit), from the NCBI Sequence Read Archive (SRA) using the project's unique identifiers. Execute via SLURM batch script to avoid crashing the system or hitting download limits when downloading multi-gigabyte files
 
-### Write the following slurm script in raw_data directory and name it 01_download.qsh in nano
-### Save as: /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/raw_data/01_download.qsh
+* **NCBI BioProject:** `PRJNA1337812`
+* **NCBI SRA Run IDs:**
+  * **`SRR35738426`:** The PacBio HiFi long-read sequencing library.
+  * **`SRR35738425`:** The Illumina NovaSeq paired-end Hi-C sequencing library (`_1.fastq.gz` and `_2.fastq.gz`).
+
 ```
-cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/raw_data
-nano 01_download.qsh
+# 1. Create a directory in `rstol` folder for `raw_data`
+cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol
+mkdir raw_data
 
+# 2. Write the following SLURM script to download raw sequencing data. Save and run.
+nano 01_download.qsh
 #!/bin/bash
 # Slurm job settings: request 8 CPUs and 20 GB RAM on the fast 'short' queue,
 # billing hours to ISAAC-UTK0505, emailing alyrcoun@utk.edu on start/end/fail,
@@ -31,15 +37,15 @@ eval "$(conda shell.bash hook)"
 conda activate assembly
 ```
 
-Move into `raw_data/` so downloaded files land in the right directory.
+Move into `raw_data/` so downloaded files land in the right directory
 ```
 cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/raw_data
 ```
-Download PacBio HiFi long reads (SRR35738426) from NCBI SRA using 8 CPU threads.
+Download PacBio HiFi long reads (SRR35738426) from NCBI SRA using 8 CPU threads
 ```
 fasterq-dump --split-files --threads 8 SRR35738426
 ```
-Download Illumina Hi-C paired-end reads (SRR35738425); `--split-files` separates forward and reverse mates into _1.fastq and _2.fastq.
+Download Illumina Hi-C paired-end reads (SRR35738425); `--split-files` separates forward and reverse mates into `_1.fastq` and `_2.fastq`
 ```
 fasterq-dump --split-files --threads 8 SRR35738425
 ``` 
