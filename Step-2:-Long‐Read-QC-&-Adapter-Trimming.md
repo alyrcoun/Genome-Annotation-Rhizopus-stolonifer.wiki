@@ -1,3 +1,5 @@
+### Use `fastplong` to check long reads and trim off any "adapters"
+
 Move into `01_fastplong` directory:
 ```
  cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/01_fastplong
@@ -26,18 +28,18 @@ Open `nano` in `01_fastplong` directory and enter:
 # Match OpenMP thread count to the 16 Slurm CPUs requested.
 export OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK}
 
-# Initialize Conda inside the batch shell and activate your 'assembly' environment.
+# Initialize Conda inside the batch shell and activate 'assembly' environment.
 source $(conda info --base)/etc/profile.d/conda.sh
 conda activate assembly
 
-# Set shortcut path to project root and move into 01_fastplong/.
+# Set shortcut path to rstol folder and move into 01_fastplong/.
 BASE="/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol"
 cd ${BASE}/analysis/01_fastplong
 
 echo "Job started on $(hostname) at $(date)"
 
 # Run fastplong to trim leftover adapters from PacBio HiFi reads (SRR35738426.fastq.gz)
-# and generate HTML/JSON quality reports (read length distribution, GC%, Q-scores).
+# Generate HTML/JSON quality reports (read length distribution, GC%, Q-scores).
 # --disable_quality_filtering keeps all reads regardless of mean Q-score because
 # HiFi reads are already circular-consensus error-corrected (>99% base accuracy).
 fastplong \
@@ -48,7 +50,7 @@ fastplong \
   --json SRR35738426.fastplong-report.json \
   --html SRR35738426.fastplong-report.html
 
-# Block-gzip the trimmed reads into .fastq.gz so hifiasm can stream them in Step 3.
+# Block-gzip the trimmed reads into .fastq.gz so hifiasm can streamline Step 3.
 bgzip SRR35738426.trimmed.fastq
 
 echo "Job finished at $(date)"
@@ -62,7 +64,14 @@ Check queue:
 squeue -u alyrcoun
 ```
 
-Verify that SRR35738426.trimmed.fastq.gz finished generating and is non-empty inside `analysis/01_fastplong/` before moving to Step 3.
+Verify that SRR35738426.trimmed.fastq.gz finished generating and is non-empty inside `analysis/01_fastplong/` 
 ```
 ls -lh /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/01_fastplong/SRR35738426.trimmed.fastq.gz
+
+# Verification Results
+total 2.1G
+-rw-r--r-- 1 alyrcoun isaac2846 1.9K Nov 15 15:14 01_fastplong.qsh
+-rw-r--r-- 1 alyrcoun isaac2846 8.2M Nov 15 15:17 SRR35738426.fastplong-report.html
+-rw-r--r-- 1 alyrcoun isaac2846 6.6M Nov 15 15:17 SRR35738426.fastplong-report.json
+-rw-r--r-- 1 alyrcoun isaac2846 2.1G Nov 15 15:17 SRR35738426.trimmed.fastq.gz
 ```
