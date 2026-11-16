@@ -52,14 +52,29 @@ EOF
 Run these commands in terminal after saving 01_download.qsh:
 ```
 cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/raw_data
+
 # Submit Slurm script 
 sbatch 01_download.qsh
+
 # Check queue
 squeue -u alyrcoun
 ```
+
 Wait until the job finishes (END email arrives)
 
 Verify SRR35738426.fastq.gz, SRR35738425_1.fastq.gz, and SRR35738425_2.fastq.gz are inside `raw_data/`
 ```
 ls -lh /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/raw_data/*.fastq.gz
+```
+```
+Verification Results
+(annotation) [alyrcoun@login2 raw_data]$ ls -lh
+total 37G
+-rw-r--r-- 1 alyrcoun isaac2846  901 Nov 15 14:19 01_download.qsh
+-rw-r--r-- 1 alyrcoun isaac2846 9.5G Nov 15 14:33 SRR35738425_1.fastq
+-rw-r--r-- 1 alyrcoun isaac2846 1.5G Nov 15 12:42 SRR35738425_1.fastq.gz
+-rw-r--r-- 1 alyrcoun isaac2846 9.5G Nov 15 14:33 SRR35738425_2.fastq
+-rw-r--r-- 1 alyrcoun isaac2846 1.5G Nov 15 12:42 SRR35738425_2.fastq.gz
+-rw-r--r-- 1 alyrcoun isaac2846  13G Nov 15 14:27 SRR35738426.fastq
+-rw-r--r-- 1 alyrcoun isaac2846 2.1G Nov 15 12:37 SRR35738426.fastq.gz
 ```
