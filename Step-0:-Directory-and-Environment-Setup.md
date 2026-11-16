@@ -18,3 +18,10 @@ conda create -n annotation -y apptainer gffread
 conda create -n agat -y agat
 ```
 
+Pull the Helixer AI tool into a container
+```
+cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/04_helixer
+eval "$(conda shell.bash hook)"
+conda activate annotation
+apptainer pull docker://quay.io/biocontainers/helixer-docker:helixer_v0.3.2_cuda_11.8.0-cudnn8
+```
