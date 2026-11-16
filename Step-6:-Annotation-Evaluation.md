@@ -1,3 +1,6 @@
+### Annotation QC
+Now that we have the map (from `.gff3`), `gffread` will translate any highlighted DNA sections into protein sequences. Run `compleasm` to check the proteins again and then use `AGAT` to count up total number of genes.
+
 Make your way to `05_annotation_qc` directory
 ```
 cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/05_annotation_qc
@@ -36,8 +39,7 @@ cd ${BASE}/analysis/05_annotation_qc
 
 echo "Job started on $(hostname) at $(date)"
 
-# Create symlinks (shortcuts) to your assembly FASTA and Helixer GFF3 annotation in
-# analysis/04_helixer/ so you don't duplicate disk space on /lustre.
+# Create symlinks to assembly FASTA and Helixer GFF3 annotation in analysis/04_helixer/
 ln -sf ${BASE}/analysis/04_helixer/rstol_PRFJ02.hic.p_ctg.fasta .
 ln -sf ${BASE}/analysis/04_helixer/rstol_PRFJ02.hic.p_ctg.gff3 .
 
@@ -68,9 +70,9 @@ agat_sp_statistics.pl \
     -o rstol_PRFJ02.hic.p_ctg.agat_stats.txt
 
 echo "Job finished at $(date)"
+EOF
 ```
-
-Run these commands in your terminal after saving 5_annotation_qc.qsh
+Save, exit, submit `05_annotation_qc.qsh`:
 ```
 cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/05_annotation_qc
 
