@@ -9,10 +9,13 @@ Published Dataset/Version Citation: Sun, J., Chen, G., Gardiner, D., Morrison, S
 
 ### Accessions for the SRA/ENA run IDs and BioProject:
 * NCBI BioProject: PRJNA1337812
-* NCBI SRA Run IDs: SRR35738425 and SRR35738426 (one is the single-end PacBio HiFi library and the other is the paired-end Illumina NovaSeq 6000 Hi-C library
-
+* NCBI SRA Run IDs: SRR35738425 and SRR35738426 
 
 * **Target Organism & Isolate:** *Rhizopus stolonifer* isolate PRFJ02 (isolated from passion fruit).
-* **Data Types Available:** Both PacBio HiFi long-read sequencing and Illumina paired-end Hi-C chromatin conformation capture data are publicly available under this project.
-* **Overview of Workflow:** Download and trim the raw PacBio HiFi and Hi-C reads, assemble the genome *de novo* with `hifiasm`, check assembly contiguity with `bbmap` and completeness with `compleasm` (nucleotide mode), predict genes with `Helixer`, translate proteins with `gffread`, check protein completeness with `compleasm` (protein mode), and summarize gene structure with `AGAT`.
-
+* **Data Types Available:** Both PacBio HiFi long-read sequencing (`SRR35738426`) and Illumina paired-end Hi-C chromatin conformation capture data (`SRR35738425`) are publicly available under this project.
+* **Completed Workflow Overview:** Every step of this pipeline has been executed on ISAAC inside `/lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/`:
+  1. Trimmed PacBio HiFi long reads (`SRR35738426`) with `fastplong` in `analysis/01_fastplong`.
+  2. Assembled the genome *de novo* with Hi-C integration using `hifiasm` (`rstol_PRFJ02.hic.p_ctg.fasta`) in `analysis/02_hifiasm`.
+  3. Evaluated contiguity (`rstol_PRFJ02.hic.p_ctg.stats.txt`) and nucleotide completeness (`compleasm_nucleotide/`) in `analysis/03_assembly_qc`.
+  4. Predicted gene models (`rstol_PRFJ02.hic.p_ctg.gff3`) using the `Helixer` Apptainer container in `analysis/04_helixer`.
+  5. Extracted translated proteins (`rstol_PRFJ02.hic.p_ctg.PROTEINS.fasta`), ran protein-mode completeness (`compleasm_protein/`), and summarized GFF3 structure (`rstol_PRFJ02.hic.p_ctg.agat_stats.txt`) in `analysis/05_annotation_qc`.
