@@ -1,6 +1,6 @@
-# * **Target Organism & Isolate:** *Rhizopus stolonifer* isolate PRFJ02 (isolated from passion fruit).
+# *Rhizopus stolonifer* Genome Assembly & Annotation Guide
 
-## *Rhizopus stolonifer* Genome Assembly & Annotation Guide
+## **Target Organism & Isolate:** *Rhizopus stolonifer* isolate PRFJ02 (isolated from passion fruit).
 
 ### Genome Publication:
 Preprint Citation: Sun, J., Chen, G., Gardiner, D. M., Zhang, X., Aitken, E. A. B., Yang, L., & Chen, A. (2025). A Chromosome-Level Genome Assembly of Rhizopus stolonifer from Passion Fruit. Preprints.org. doi: 10.20944/preprints202510.0516.v1
