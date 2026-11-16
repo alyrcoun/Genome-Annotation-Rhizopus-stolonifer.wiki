@@ -1,3 +1,5 @@
+### Assembly with `hifiasm`: uses the long HiFi reads to build the genome and the Hi-C reads to organize those pieces into full chromosomes.
+
 Navigate to `02_hifiasm/` and open `nano` to write slurm script for `hifiasm` and `awk`
 ```
 cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/02_hifiasm
@@ -34,8 +36,7 @@ cd ${BASE}/analysis/02_hifiasm
 echo "Job started on $(hostname) at $(date)"
 
 # Assemble the genome de novo by overlapping your trimmed PacBio HiFi reads from
-# analysis/01_fastplong/ and integrating paired-end Illumina Hi-C reads (--h1/--h2)
-# from raw_data/ to phase structural bubbles.
+# analysis/01_fastplong/ and integrating paired-end Illumina Hi-C reads (--h1/--h2) from raw_data/ 
 #   -o rstol_PRFJ02 : Prefix for all output graph files (rstol_PRFJ02.hic.p_ctg.gfa).
 #   -t 16           : Runs assembly across 16 CPU threads.
 #   -l0             : Disables diploid haplotig purging (level 0) because R. stolonifer
@@ -45,12 +46,13 @@ hifiasm -o rstol_PRFJ02 -t 16 -l0 \
   --h2 ${BASE}/raw_data/SRR35738425_2.fastq.gz \
   ${BASE}/analysis/01_fastplong/SRR35738426.trimmed.fastq.gz
 
-# Convert hifiasm's primary contig graph (.gfa) into standard FASTA format:
+# Convert hifiasm's primary contig graph output (.gfa) into standard FASTA format
 # finds every line starting with 'S' (Segment), prints '>' + contig ID ($2),
 # and prints the DNA sequence ($3) on the next line.
 awk '/^S/{print ">"$2;print $3}' rstol_PRFJ02.hic.p_ctg.gfa > rstol_PRFJ02.hic.p_ctg.fasta
 
 echo "Job finished at $(date)"
+EOF
 ```
 Save and exit nano.
 Submit:
