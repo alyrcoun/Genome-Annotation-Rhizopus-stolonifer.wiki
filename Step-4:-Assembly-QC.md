@@ -1,3 +1,5 @@
+## Assmebly Contiguityand Nucleotide Completeness
+
 Use `BBMap` & `compleasm` to assemble contigs and check nucletotide completeness.
 
 Make sure you are in `03_assembly_qc`
@@ -32,6 +34,7 @@ cd ${BASE}/analysis/03_assembly_qc
 echo "Job started on $(hostname) at $(date)"
 
 ln -sf ${BASE}/analysis/02_hifiasm/rstol_PRFJ02.hic.p_ctg.fasta .
+# Measure contiguity using BBMap stats.sh
 stats.sh -Xmx8g in=rstol_PRFJ02.hic.p_ctg.fasta > rstol_PRFJ02.hic.p_ctg.stats.txt
 
 # Use 'compleasm run' and point --library_path to the mb_downloads
@@ -47,9 +50,7 @@ compleasm run \
 echo "Job finished at $(date)"
 EOF
 ```
-SUBMIT STEP 4 HERE (CAN RUN AT THE SAME TIME AS STEP 5)
-
-Run these commands after saving 04_asm_qc.qsh:
+Save, exit, and submit:
 ```
 # Open 03_assembly_qc directory
 cd /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/03_assembly_qc
