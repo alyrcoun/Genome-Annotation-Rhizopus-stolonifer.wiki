@@ -81,4 +81,17 @@ sbatch 05_annotation_qc.qsh
 # Check queue
 squeue -u alyrcoun
 ```
-
+```
+Folder contents:
+(annotation) [alyrcoun@login2 05_annotation_qc]$ ls -lh
+total 11M
+-rw-r--r-- 1 alyrcoun isaac2846 2.6K Nov 15 17:59 05_annotation_qc.qsh
+drwxr-sr-x 2 alyrcoun isaac2846 4.0K Nov 15 18:03 agat_log_rstol_PRFJ02.hic.p_ctg
+drwxr-sr-x 3 alyrcoun isaac2846 4.0K Nov 15 19:24 compleasm_protein
+-rw-r--r-- 1 alyrcoun isaac2846  11M Nov 15 18:01 rstol_PRFJ02.hic.p_ctg.PROTEINS.fasta
+-rw-r--r-- 1 alyrcoun isaac2846 6.6K Nov 15 18:03 rstol_PRFJ02.hic.p_ctg.agat_stats.txt
+lrwxrwxrwx 1 alyrcoun isaac2846  106 Nov 15 18:01 rstol_PRFJ02.hic.p_ctg.fasta -> /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/04_helixer/rstol_PRFJ02.hic.p_ctg.fasta
+-rw-r--r-- 1 alyrcoun isaac2846 5.8K Nov 15 18:01 rstol_PRFJ02.hic.p_ctg.fasta.fai
+lrwxrwxrwx 1 alyrcoun isaac2846  105 Nov 15 18:01 rstol_PRFJ02.hic.p_ctg.gff3 -> /lustre/isaac24/proj/UTK0505/alyrcoun/epp_622/test3/rstol/analysis/04_helixer/rstol_PRFJ02.hic.p_ctg.gff3
+-rw-r--r-- 1 alyrcoun isaac2846  885 Nov 15 19:38 run_compleasm_prot.qsh
+```
