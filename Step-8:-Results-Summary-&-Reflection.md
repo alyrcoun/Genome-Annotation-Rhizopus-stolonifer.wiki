@@ -1,11 +1,11 @@
-### RESULTS SUMMARY
+# RESULTS SUMMARY
 
 My Annotation Summary
 Total Gene Count: 23,936
 Mean Gene Length: 1,764 bp
 Mean Exons per Gene: 3.6
 
-## Comparison of my `hifiasm` (HiFi + Hi-C) primary contig assembly against the published primary (`hifiasm`) and Hi-C scaffolded assemblies from Sun et al. (2026)
+### Comparison of my `hifiasm` (HiFi + Hi-C) primary contig assembly against the published primary (`hifiasm`) and Hi-C scaffolded assemblies from Sun et al. (2026)
 
 | Metric | Published Hi-C Scaffolded | **My `hifiasm` Assembly** |
 | :--- | :---: | :---: |
@@ -15,7 +15,7 @@ Mean Exons per Gene: 3.6
 | **N50 Length (bp)**| 4,366,636 | 3,901,000 |
 
 
-## Nucleotide vs. Protein Completeness Comparison(`compleasm`)
+### Nucleotide vs. Protein Completeness Comparison(`compleasm`)
 
 | Category | Published Assembly (BUSCO) | Nucleotide | Protein Mode |
 | :--- | :---: | :---: | :---: |
@@ -26,7 +26,7 @@ Mean Exons per Gene: 3.6
 | **Missing (M)** | `0.5%` (`8`) | `0.86%` (`25`) | `4.62%` (`135`) |
 
 
-## Structural Gene Annotation Summary (`Helixer`)
+### Structural Gene Annotation Summary (`Helixer`)
 
 | Metric | Published Annotation | **My `Helixer` Annotation** |
 | :--- | :---: | :---: |
