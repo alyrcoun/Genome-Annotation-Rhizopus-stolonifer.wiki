@@ -17,5 +17,5 @@ Run compleasm again in protein mode on the Helixer-predicted proteins.
 
 Compare the nucleotide and protein results in a single table.
 
-### Deliverables
+**Deliverables**
 wiki documentation, stats table (nucleotide vs. protein completeness), basic annotation summary (gene count, mean gene length, mean exons per gene), reflection.
